@@ -1,8 +1,22 @@
 # Workspace dotenv
 
-Loads `<workspace>/.env` into the environment of every model shell command (`pwsh`, `bash`,
+A plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) that
+loads `<workspace>/.env` into the environment of every model shell command (`pwsh`, `bash`,
 and any other consumer of the `shell` seam that builds its child environment from the harness
-process environment).
+process environment). Without it, variables defined only in a workspace `.env` are invisible to
+the commands the agent runs; with it, they are picked up on each command with their original
+names.
+
+## Installation
+
+From a local checkout, any of the following works:
+
+- In the DSH desktop/web app: **Plugins** → **Add plugin** → pick (or paste the path of) this
+  bundle directory.
+- From the CLI: `dsh plugin --profile <name> add <path-to-this-directory>`.
+
+The bundle inserts a single plugin row (`workspace-dotenv`) with no configuration and no
+dependencies. It activates in every session of the profile once enabled.
 
 ## How it works
 
