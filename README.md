@@ -1,4 +1,4 @@
-# Workspace dotenv
+# DeepSeek Harness Workspace DotEnv Plugin
 
 [![Security](https://github.com/mr-grant/dsh-workspace-dotenv/actions/workflows/security.yml/badge.svg)](https://github.com/mr-grant/dsh-workspace-dotenv/actions/workflows/security.yml)
 
