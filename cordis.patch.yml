@@ -1,0 +1,4 @@
+- insert:
+    - id: workspace-dotenv
+      name: '@local/dsh-workspace-dotenv'
+      config: {}

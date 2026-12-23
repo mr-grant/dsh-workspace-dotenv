@@ -1,0 +1,21 @@
+{
+  "name": "@local/dsh-workspace-dotenv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Load the workspace .env file into the environment of every model shell command",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "cordis.patch.yml", "locale", "icon.svg", "README.md"],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

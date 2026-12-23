@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace dotenv",
+    "description": "Reads the .env file in the current workspace before every shell command and applies its variables to the command's environment. Variables keep their original names; changes to the file are picked up on the next command. Names matching KEY, PASSWORD, SECRET or TOKEN, and DSH_* names, are still stripped by the harness child-process scrub and never reach the command."
+  }
+}
