@@ -1,5 +1,7 @@
 # Workspace dotenv
 
+[![Security](https://github.com/mr-grant/dsh-workspace-dotenv/actions/workflows/security.yml/badge.svg)](https://github.com/mr-grant/dsh-workspace-dotenv/actions/workflows/security.yml)
+
 A plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) that
 loads `<workspace>/.env` into the environment of every model shell command (`pwsh`, `bash`,
 and any other consumer of the `shell` seam that builds its child environment from the harness
@@ -36,6 +38,21 @@ are visible as `$env:NAME` (pwsh) or `$NAME` (bash). Variables that disappear fr
 removed again, and unloading the plugin restores the environment it found.
 
 Failures never break a command: unreadable files are logged and skipped.
+
+## Security
+
+Every push and pull request runs the [Security workflow](https://github.com/mr-grant/dsh-workspace-dotenv/actions/workflows/security.yml):
+
+- **Secret scan (gitleaks)** — the full git history is scanned for committed credentials,
+  keys, tokens and other secrets.
+- **Dependency audit (npm audit)** — the dependency tree is resolved and audited for known
+  vulnerabilities (this package ships with no runtime dependencies, so the audit is expected
+  to stay clean).
+- **CodeQL (javascript, `security-and-quality`)** — static analysis of the plugin source for
+  vulnerabilities and bugs.
+
+The badge at the top of this README reflects the latest audit result on `main`; see the
+[Actions page](https://github.com/mr-grant/dsh-workspace-dotenv/actions) for the full log.
 
 ## Limits
 
